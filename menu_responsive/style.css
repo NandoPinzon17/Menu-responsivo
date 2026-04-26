@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    font-family: "Inter", sans-serif;
+}
+
+:root {
+    --color-menu: #2a2a2a;
+    --color-bg: #444444;
+}
+
+body {
+    height: 100vh;
+    background-color: var(--color-bg);
+}
+
+#menu {
+    height: 50px;
+    background-color: var(--color-menu);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#menu #logo {
+    height: 20px;
+    width: 120px;
+    border: 2px solid white;
+    text-transform: uppercase;
+    color: white;
+    text-align: center;
+}
+
+#menu #close_menu {
+    display: none;
+}
+
+#menu #nav_menu {
+    display: flex;
+}
+
+#menu #nav_menu a {
+    color: white;
+    padding: 10px;
+}
+
+#menu #nav_menu a p::first-letter {
+    text-transform: uppercase;
+}
+
+#menu #nav_menu a {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#menu #nav_menu a::after {
+    content: '';
+    width: 0%;
+    height: 4px;
+    z-index: -1;
+    position: absolute;
+    bottom: 0;
+    background-color: orangered;
+    transition: all 0.3s ease-in-out;
+
+}
+
+#menu #nav_menu a:hover::after {
+    width: 100%;
+}
+
+#banner img {
+    width: 100%;
+    object-fit: cover;
+}
+
+
+@media (max-width: 500px) {
+
+    #menu {
+        position: relative;
+    }
+
+
+    #menu #nav_menu {
+        flex-direction: column;
+        position: absolute;
+        width: 100%;
+        top: 50px;
+        left: 0;
+        z-index: 10;
+        height: 0;
+        overflow: hidden;
+        transition: all 0.5s ease-in-out;
+    }
+
+    #menu .active_menu {
+        height: 200px !important;
+
+    }
+
+    #menu #nav_menu::after {
+        content: '';
+        z-index: -1;
+        left: 0;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: #90909080;
+        backdrop-filter: blur(5px);
+    }
+
+    #menu #close_menu {
+        display: block;
+        padding: 10px;
+    }
+
+
+
+}
